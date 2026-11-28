@@ -1,0 +1,46 @@
+// Exact Balls: the bouncing-balls scene of this repo's React Native versions, in Exact.
+// app.ts makes the same seeded balls for this screen. Each axis of a ball is a looping
+// linear animation whose linear() curve is the bounce path, so no app code runs per frame.
+// The first burst comes 3 s after launch, then one every 4 s, five in all (250 balls).
+
+keyframes moveX
+  from translate="0px 0px"
+  to translate="1px 0px"
+keyframes moveY
+  from translate="0px 0px"
+  to translate="0px 1px"
+
+shape Viewport
+  width: number
+  height: number
+
+shape Ball
+  id: string
+  color: string
+  size: number
+  x: string
+  y: string
+
+routes nav
+  home "/"
+
+component ExactApp
+  resource viewport = exactViewport() as shape Viewport
+  resource balls = makeBalls(viewport.width, viewport.height) when viewport.width > 0 as shape Ball[] else empty()
+  state bursts = 0
+  task start when bursts == 0 and balls.length > 0
+    after(3000, burst)
+  task more when bursts > 0 and bursts < 5
+    every(4000, burst)
+  action burst
+    bursts = bursts + 1
+  view
+    main testId="root" navigationKey=`${top(nav).id}` width="100%" height="100%"
+      for e in stack(nav) key=e.id
+        column navigationKey=`${e.id}` position="absolute" inset=0 overflow="hidden"
+          // The React Native versions draw on this fixed light gray in both modes.
+          // exact-accept lower-colour-one-scheme
+          background-color="#F2F2F7" system-bars-hidden=true -exact-safe-area="none"
+          for b in balls.slice(0, bursts * 50) key=b.id
+            view position="absolute" left=0 top=0 width=b.size height=b.size animation=b.y
+              view width=b.size height=b.size border-radius=(b.size / 2) background-color=b.color animation=b.x

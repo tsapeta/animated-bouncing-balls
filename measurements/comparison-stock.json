@@ -1,0 +1,29 @@
+{
+  "title": "React Native: core Animated vs Reanimated",
+  "subtitle": "250 bouncing balls  ·  iPhone 16 Pro, iOS 27.0  ·  Release builds  ·  Expo SDK 58, React Native 0.88.1, Reanimated 4.7.1",
+  "runs": {
+    "left": {
+      "name": "RN Animated",
+      "subtitle": "core Animated, native driver",
+      "video": "media/animated.mov",
+      "metrics": "data/animated.metrics.json",
+      "video_t0": 4.584,
+      "trace_t0": 3.8376
+    },
+    "right": {
+      "name": "Reanimated",
+      "subtitle": "Reanimated 4, UI thread",
+      "video": "media/reanimated.mov",
+      "metrics": "data/reanimated.metrics.json",
+      "video_t0": 3.567,
+      "trace_t0": 3.8823
+    }
+  },
+  "cpu_note": "% of one core, on different core types (see below)",
+  "footer": [
+    "Missed frames: times a new frame was due at the app's own frame rate (60 Hz for RN Animated, 120 Hz for Reanimated) but the previous frame stayed on screen.",
+    "Frame latency: time from the start of a frame's work to when it appears on screen, from Instruments. The screen capture records at 60 fps.",
+    "CPU: at 250 balls, iOS ran the RN Animated main thread on efficiency cores and the Reanimated main thread on performance cores, so the two percentages are not on the same scale.",
+    "Each run waits 3 s after launch before the first burst. Footage and metrics come from separate runs of the same build (screen capture keeps the display at 120 Hz), aligned at the first burst."
+  ]
+}

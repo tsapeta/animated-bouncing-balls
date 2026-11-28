@@ -1,0 +1,30 @@
+{
+  "title": "React Native (core Animated) vs Exact",
+  "subtitle": "250 bouncing balls  ·  iPhone 16 Pro, iOS 27.0  ·  Release builds  ·  React Native 0.88.1 (Expo SDK 58)  ·  Exact at 0aaf473 (pre-1.0)",
+  "runs": {
+    "left": {
+      "name": "RN Animated",
+      "subtitle": "core Animated, native driver",
+      "video": "media/animated.mov",
+      "metrics": "data/animated.metrics.json",
+      "video_t0": 4.584,
+      "trace_t0": 3.8376
+    },
+    "right": {
+      "name": "Exact",
+      "subtitle": "CSS keyframes, played by Core Animation",
+      "video": "media/exact.mov",
+      "metrics": "data/exact.metrics.json",
+      "video_t0": 4.559,
+      "trace_t0": 3.8415
+    }
+  },
+  "cpu": "app+render",
+  "cpu_note": "% of one core: the app plus iOS's render server",
+  "footer": [
+    "Both run at 60 Hz: stock React Native asks for no frame rate for core Animated, and Exact's Core Animation animations also ran at 60 Hz.",
+    "Exact's animations run in iOS's render server (backboardd), not in the app, so CPU counts the app plus the render server. Memory is the app's own footprint.",
+    "Missed frames: times a new frame was due at 60 Hz but the previous frame stayed on screen. Frame latency: time from the start of a frame's work to when it appears on screen.",
+    "Each run waits 3 s after launch before the first burst. Footage (captured at 60 fps) and metrics (Instruments) come from separate runs of the same builds, aligned at the first burst."
+  ]
+}

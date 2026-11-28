@@ -1,0 +1,12 @@
+test "the first burst comes 3 s after launch"
+  clock data
+  expect state bursts == 0
+  clock +3000
+  expect state bursts == 1
+
+test "five bursts, then no more"
+  clock data
+  clock +20000
+  expect state bursts == 5
+  clock +8000
+  expect state bursts == 5

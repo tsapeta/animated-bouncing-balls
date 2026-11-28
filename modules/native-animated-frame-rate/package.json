@@ -1,0 +1,7 @@
+{
+  "name": "native-animated-frame-rate",
+  "version": "1.0.0",
+  "description": "Benchmark only: lets the React Native native driver request a higher frame rate on iOS.",
+  "license": "MIT",
+  "private": true
+}

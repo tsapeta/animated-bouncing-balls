@@ -1,0 +1,35 @@
+{
+  "title": "React Native (core Animated) vs Exact on Android",
+  "subtitle": "250 bouncing balls  ·  Samsung Galaxy A51 (Exynos 9611), Android 13, 60 Hz  ·  Release builds  ·  React Native 0.88.1 (Expo SDK 58)  ·  Exact at 0aaf473 (pre-1.0)",
+  "runs": {
+    "left": {
+      "name": "RN Animated",
+      "subtitle": "core Animated, native driver",
+      "video": "media/android-animated.mp4",
+      "metrics": "data/android-animated.metrics.json",
+      "video_t0": 5.324,
+      "trace_t0": 8.621
+    },
+    "right": {
+      "name": "Exact",
+      "subtitle": "CSS keyframes, sampled by the app at each vsync",
+      "video": "media/android-exact.mp4",
+      "metrics": "data/android-exact.metrics.json",
+      "video_t0": 5.025,
+      "trace_t0": 5.9461
+    }
+  },
+  "cpu": "app+render",
+  "cpu_note": "% of one core: the app plus the compositor",
+  "cpu_max": 300,
+  "mem_title": "Memory (RSS)",
+  "mem_max": 200,
+  "missed_max": 150,
+  "latency_max": 80,
+  "footer": [
+    "Both run at 60 Hz, the only refresh rate of this phone's screen. CPU counts the app plus the compositor (SurfaceFlinger and the hardware composer). Memory is the app's RSS.",
+    "Missed frames: times a new frame was due at 60 Hz but the previous frame stayed on screen. Frame latency: time from the start of the app's frame to when it appears on screen.",
+    "Metrics come from Perfetto: the scheduler, process memory, and SurfaceFlinger's frame timeline. Each run waits 3 s after launch before the first burst.",
+    "Footage (recorded on the phone with screenrecord) and metrics come from separate runs of the same builds, aligned at the first burst."
+  ]
+}

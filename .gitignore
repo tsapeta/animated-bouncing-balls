@@ -39,3 +39,8 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# screen recordings, traces, videos, and the recorder app (large or local files)
+/measurements/media/
+/measurements/build/
+__pycache__/

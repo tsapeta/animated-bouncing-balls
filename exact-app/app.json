@@ -1,0 +1,34 @@
+{
+  "host": {
+    "web": {},
+    "ios": {
+      "minimumOS": "17.0",
+      "deviceFamily": [
+        "iphone",
+        "ipad"
+      ]
+    },
+    "android": {}
+  },
+  "deploy": {
+    "store": {
+      "web": "0",
+      "ios": "0"
+    }
+  },
+  "$schema": ".exact/checkout/scripts/app.schema.json",
+  "name": "Exact Balls",
+  "short_name": "Exact Balls",
+  "id": "com.example.exactbouncingballs",
+  "start_url": "/",
+  "display": "standalone",
+  "app": {
+    "id": "com.example.exactbouncingballs",
+    "name": "Exact Balls"
+  },
+  "typescript": {
+    "sources": {
+      "shared": "../src"
+    }
+  }
+}
